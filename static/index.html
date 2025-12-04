@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能客服系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" fill="url(#gradient1)"/>
+                        <path d="M16 8C12.686 8 10 10.686 10 14C10 15.5 10.5 16.8 11.3 17.9L10 22L14.1 20.7C15.2 21.5 16.5 22 18 22C21.314 22 24 19.314 24 16C24 12.686 21.314 10 18 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="2" y1="2" x2="30" y2="30">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="100%" stop-color="#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1>智能客服</h1>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <button class="new-chat-btn" onclick="app.newChat()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    新建对话
+                </button>
+                
+                <div class="sessions-list" id="sessionsList">
+                    <!-- 会话列表将动态加载 -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>系统运行中</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- 主聊天区域 -->
+        <main class="chat-container">
+            <div class="chat-header">
+                <h2>智能客服助手</h2>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="app.clearCurrentSession()" title="清空对话">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 6H17M8 3H12M8 10V15M12 10V15M5 6L6 17H14L15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <div class="welcome-icon">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="32" r="28" fill="url(#gradient2)" opacity="0.2"/>
+                            <circle cx="32" cy="32" r="20" fill="url(#gradient2)"/>
+                            <path d="M32 20C26.477 20 22 24.477 22 30C22 32.5 23 34.8 24.6 36.6L22 44L29.4 41.4C31.2 43 33.5 44 36 44C41.523 44 46 39.523 46 34C46 28.477 41.523 24 36 24" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="gradient2" x1="4" y1="4" x2="60" y2="60">
+                                    <stop offset="0%" stop-color="#667eea"/>
+                                    <stop offset="100%" stop-color="#764ba2"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3>您好！我是智能客服助手</h3>
+                    <p>我可以帮您解答产品问题、查询订单状态、处理售后服务等。请随时向我提问！</p>
+                    
+                    <div class="quick-questions">
+                        <h4>快速提问</h4>
+                        <div class="question-cards">
+                            <button class="question-card" onclick="app.sendQuickQuestion('产品有哪些特点？')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                产品特点
+                            </button>
+                            <button class="question-card" onclick="app.sendQuickQuestion('如何查询订单？')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 11L11 13L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                订单查询
+                            </button>
+                            <button class="question-card" onclick="app.sendQuickQuestion('退换货政策是什么？')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                退换货政策
+                            </button>
+                            <button class="question-card" onclick="app.sendQuickQuestion('如何联系售后？')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 16.92V19.92C22 20.4696 21.5523 20.9167 21.0028 20.9202C18.0583 20.9568 15.1757 20.0653 12.7164 18.3564C10.4264 16.7797 8.57242 14.6267 7.34293 12.0879C5.71066 9.42617 4.90534 6.36163 5.00289 3.25738C5.01566 2.70754 5.46607 2.26 6.01594 2.26H9.01594C9.56823 2.26 10.0259 2.68397 10.0759 3.23218C10.1709 4.25107 10.3803 5.25629 10.6989 6.22454C10.8489 6.68362 10.6989 7.18677 10.3389 7.48677L8.88893 8.73677C10.3059 11.1768 12.4189 13.2898 14.8589 14.7068L16.1089 13.2568C16.4089 12.8968 16.9121 12.7468 17.3711 12.8968C18.3394 13.2154 19.3446 13.4248 20.3635 13.5198C20.9165 13.5698 21.3435 14.0335 21.3435 14.5918L22 16.92Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                联系售后
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="输入您的问题..." 
+                        rows="1"
+                        onkeydown="app.handleKeyDown(event)"
+                    ></textarea>
+                    <button class="send-btn" onclick="app.sendMessage()" id="sendBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-hint">
+                    按 Enter 发送，Shift + Enter 换行
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
